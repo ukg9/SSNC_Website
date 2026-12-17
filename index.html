@@ -74,23 +74,19 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 
 /* Slightly dimmed and softened background */
 .ssnc-home-hero .swiper-slide > img {
-    filter: brightness(0.85)
-            saturate(0.85)
+    filter: brightness(0.80)
+            saturate(0.92)
             blur(1px);
     position: relative;
     z-index: 0;
 }
 
-/* Subtle warm beige overlay */
+/* Neutral transparent dim */
 .ssnc-home-hero .swiper-slide::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        135deg,
-        rgba(214, 195, 165, 0.15),
-        rgba(214, 195, 165, 0.30)
-    );
+    background: rgba(0, 0, 0, 0.12);
     z-index: 1;
     pointer-events: none;
 }
@@ -118,6 +114,56 @@ body.ssnc-home .ssnc-home-hero .swiper-slide p {
     color: #FAF8F2 !important;
 }
 
+  /* Individual slideshow font sizes - Desktop */
+
+@media (min-width: 1024px) {
+
+    /* Slide 1 - Yoga */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider1"]) h2 {
+        font-size: 75px !important;
+    }
+
+    /* Slide 2 - Massage */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) h2 {
+        font-size: 55px !important;
+    }
+
+    /* Slide 3 - Healing Energy */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider3"]) h2 {
+        font-size: 55px !important;
+    }
+
+    /* Slide 4 - Mud Therapy */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider4"]) h2 {
+        font-size: 60px !important;
+    }
+
+    /* Slide 5 - Spirituality */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider5"]) h2 {
+        font-size: 55px !important;
+    }
+
+    /* Slide 4 - Move upper quotation down */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider4"]) .quote-left {
+        translate: 0 110px;
+    }
+
+    /* Slide 4 - Move lower quotation up */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider4"]) .quote-right {
+        translate: 0 -95px;
+    }
+
+    /* Slide 5 - Move left quotation slightly up */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider5"]) .quote-left {
+        translate: 0 -65px;
+    }
+
+    /* Slide 5 - Move right quotation slightly down */
+    .ssnc-home-hero .swiper-slide:has(img[alt="slider5"]) .quote-right {
+        translate: 0 60px;
+    }
+  
+}
 </style>
 </head>
 <body class="text-gray-800 ssnc-home">
