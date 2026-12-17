@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://shreesahajnaturecurefoundation.netlify.app/about.html">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/layout.css">
-  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
   <style>
     body { font-family: 'Lato', sans-serif; }
     html { scroll-behavior: smooth; }
@@ -31,8 +31,10 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
   <link rel="stylesheet" href="assets/mobile.css">
+  <link rel="stylesheet" href="assets/immersive.css">
+  <script defer src="assets/immersive.js"></script>
 </head>
-<body class="bg-green-50 text-gray-800 ssnc-about">
+<body id="top" class="bg-green-50 text-gray-800 ssnc-about ssnc-immersive">
 
   <!-- Navbar -->
   <!-- SSNC-SHARED-HEADER:START -->
@@ -41,7 +43,7 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
     <a class="ssnc-brand" href="index.html" aria-label="Shree Sahaj Nature Cure Foundation — Home">
       <img class="ssnc-brand-logo" src="images/optimized/ComLogo.webp" width="78" height="62" alt="SSNC Foundation logo" decoding="async" fetchpriority="high">
       <span class="ssnc-brand-copy">
-        <span class="ssnc-brand-name">Shree Sahaj Nature Cure Foundation</span>
+        <span class="ssnc-brand-name">Shree Sahaj Nature<br>Cure Foundation</span><span class="im-cin">CIN: U86900CT2026NPL020841</span>
       </span>
     </a>
     <nav class="ssnc-desktop-nav" aria-label="Main navigation">
@@ -49,8 +51,8 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
       <a href="about.html" aria-current="page">About</a>
       <a href="legacy.html">Legacy</a>
       <a href="services.html">Services</a>
-      <a href="Education.html">Education</a>
-      <a href="Consultation.html">Consultation</a>
+
+      <a class="im-nav-cta" href="Consultation.html">Consultation</a>
     </nav>
     <details class="ssnc-mobile-menu">
       <summary aria-label="Toggle navigation menu">
@@ -62,8 +64,8 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
         <a href="about.html" aria-current="page">About</a>
         <a href="legacy.html">Legacy</a>
         <a href="services.html">Services</a>
-        <a href="Education.html">Education</a>
-        <a href="Consultation.html">Consultation</a>
+
+        <a class="im-nav-cta" href="Consultation.html">Consultation</a>
       </nav>
     </details>
   </div>
@@ -71,18 +73,20 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 <!-- SSNC-SHARED-HEADER:END -->
 
 
+
   <main id="main-content">
+<section class="im-page-opening" data-im-reveal><div class="im-opening-media"><img src="images/optimized/doctor-placeholder-36dc9bf-480.webp" srcset="images/optimized/doctor-placeholder-36dc9bf-480.webp 480w, images/optimized/doctor-placeholder-36dc9bf-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 60vw" alt="Dr. Nirmala Gupta" loading="lazy" decoding="async"></div><div class="im-opening-text"><p class="im-eyebrow">Our philosophy</p><h1>Healing with Purpose.</h1><p>Inspired by nature, guided by spirituality and dedicated to humanity.</p></div></section>
 <!-- About Section -->
-  <section class="pt-32 pb-12 px-6 bg-white">
+  <section class="im-about-content pt-32 pb-12 px-6 bg-white">
     <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-start">
-      <!-- Left Image -->
-      <div>
+      <!-- Original founder portrait from the homepage -->
+      <div class="im-about-portrait">
         <img loading="lazy" decoding="async" src="images/optimized/about-soothing-2abaf30-480.webp" srcset="images/optimized/about-soothing-2abaf30-480.webp 480w, images/optimized/about-soothing-2abaf30-1600.webp 1600w" sizes="100vw" height="4608" width="3456" alt="About Us" class="rounded-lg shadow-md w-full">
       </div>
 
       <!-- Right Text -->
       <div>
-        <h1 class="text-4xl font-bold text-green-800 mb-6">About Us</h1>
+        <h2 class="text-4xl font-bold text-green-800 mb-6">About Us</h2>
         <div class="space-y-6 text-base leading-relaxed text-justify">
           <p><strong>Shree Sahaj Nature Cure Foundation</strong> is a Section&nbsp;8 not-for-profit company (CIN: U86900CT2026NPL020841), registered in 2026 to carry forward and widen a mission that began in 2010 as Shree Sahaj Naturopathy and Yoga Center. Located in the heart of Durg, Chhattisgarh, our journey was founded by <strong>Dr. Nirmala Gupta</strong>, a respected and compassionate naturopathist whose life has been dedicated to the service of others. With over a decade of experience, Dr. Gupta has transformed countless lives by helping individuals reconnect with their inner balance and heal naturally—physically, mentally, and emotionally.</p>
           <p>Rooted in the timeless principles of naturopathy and yoga, the Foundation offers a holistic approach to wellness. We believe that true healing begins from within, and through personalized natural therapies, disciplined yogic practices, and empathetic care, we empower people to overcome chronic issues, manage stress, and lead healthier, happier lives.</p>
@@ -102,11 +106,11 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
         </div>
 
     <div class="w-full px-4 md:px-12 mt-12 space-y-6 text-base leading-relaxed text-justify">
-    <p class="text-2xl font-extrabold text-green-800">My Vision</p>     
+    <p class="text-2xl font-extrabold text-green-800 im-editorial-label">My Vision</p>     
           <p>My vision is to create a world where people embrace natural healing as a way of life. I dream of a community where health is not merely the absence of disease, but a harmonious balance of the body, mind, and spirit. Through Shree Sahaj Nature Cure Foundation, I aim to make holistic wellness accessible to everyone—regardless of age or background—so that they may experience the joy of living in tune with nature and themselves.</p>
           <p>I envision a future where every individual recognizes their body’s innate power to heal and flourish, guided by the age-old science of naturopathy and the profound discipline of yoga.</p>
      
-          <p class="text-2xl font-extrabold text-green-800">My Mission</p>
+          <p class="text-2xl font-extrabold text-green-800 im-editorial-label">My Mission</p>
           <p>My mission is to serve humanity by restoring the lost connection between nature and well-being. Through natural therapies, traditional healing techniques, and mindful practices, I strive to provide compassionate care that goes beyond treating symptoms—addressing the root cause of suffering.</p>
           <p>SSNC is committed to educating people about the importance of preventive health, nurturing inner strength, and cultivating a peaceful, conscious lifestyle—while extending community health camps and awareness programs so that the wisdom of natural healing reaches beyond our clinic walls. Every session, every touch, every word of guidance is given with the deepest intent to heal, to uplift, and to inspire transformation from within.</p>
 
@@ -162,7 +166,7 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
   </section>
 
   <!-- Dhanvantari Section -->
-<section class="bg-white py-16 px-6 md:px-12">
+<section class="im-devotional bg-white py-16 px-6 md:px-12" data-im-reveal>
   <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
     
     <!-- Image on the Left -->
@@ -208,43 +212,18 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 </main>
 <!-- Footer -->
 <!-- SSNC-SHARED-FOOTER:START -->
-<footer class="ssnc-footer">
-  <div class="ssnc-footer-main">
-    <a class="ssnc-footer-logo-link" href="index.html" aria-label="Return to SSNC Foundation homepage">
-      <img class="ssnc-footer-logo" src="images/optimized/brandlogo-ssnc-fc343c1-480.webp" width="145" height="115" loading="lazy" decoding="async" alt="Shree Sahaj Nature Cure Foundation logo">
-    </a>
-    <h2>SHREE SAHAJ NATURE CURE FOUNDATION</h2>
-    <p class="ssnc-cin">CIN: U86900CT2026NPL020841</p>
-    <address class="ssnc-contact">
-      <p>📍 309, Sadar Bazar, Durg – 491001, Chhattisgarh, India</p>
-      <div class="ssnc-contact-links">
-        <a href="mailto:ssncfoun@gmail.com" aria-label="Email SSNC Foundation">✉ ssncfoun@gmail.com</a>
-        <a href="tel:+917587443583" aria-label="Call SSNC Foundation">☎ +91 75874 43583</a>
-      </div>
-    </address>
-    <p class="ssnc-story">A journey rooted since 2010. <a href="legacy.html">Read our full story.</a></p>
-  </div>
-  <div class="ssnc-footer-art">
-    <img src="images/optimized/sun-salutation1-16afe06-1600.webp" width="1600" height="186" loading="lazy" decoding="async" alt="Decorative silhouettes illustrating yoga poses">
-  </div>
-  <div class="ssnc-footer-bottom">© 2026 Shree Sahaj Nature Cure Foundation. All rights reserved.</div>
-</footer>
+<footer class="ssnc-footer im-min-footer"><div class="im-footer-inner"><a href="index.html" class="im-footer-brand"><img src="images/optimized/ComLogo.webp" width="78" height="62" alt="SSNC Foundation logo" loading="lazy"><span><strong>Shree Sahaj Nature Cure Foundation</strong><small>CIN: U86900CT2026NPL020841</small></span></a>
+<nav aria-label="Footer navigation"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="legacy.html">Legacy</a>
+<a href="services.html">Services</a>
+<a href="Consultation.html" class="im-nav-cta">Consultation</a></nav>
+<address>309, Sadar Bazar, Durg – 491001, Chhattisgarh, India<br><a href="mailto:ssncfoun@gmail.com">ssncfoun@gmail.com</a> · <a href="tel:+917828299487">+91 78282 99487</a> · <a href="tel:+917587443583">+91 75874 43583</a></address>
+<div class="im-footer-bottom"><span>© 2026 Shree Sahaj Nature Cure Foundation. All rights reserved.</span><a href="#top">Back to top ↑</a></div></div></footer>
 <!-- SSNC-SHARED-FOOTER:END -->
 
 
 
 
-  <!-- Swiper Script -->
-  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-  <script>
-    new Swiper('.swiper-container', {
-      loop: true,
-      autoplay: {
-        delay: 4000,
-        disableOnInteraction: false,
-      },
-      effect: 'fade',
-    });
-  </script>
-</body>
+  </body>
 </html>

@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://shreesahajnaturecurefoundation.netlify.app/Consultation.html">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/layout.css">
-  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
   <style>
     body { font-family: 'Lato', sans-serif; }
     html { scroll-behavior: smooth; }
@@ -31,8 +31,10 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
   <link rel="stylesheet" href="assets/mobile.css">
+  <link rel="stylesheet" href="assets/immersive.css">
+  <script defer src="assets/immersive.js"></script>
 </head>
-<body class="bg-green-50 text-gray-800 ssnc-consultation">
+<body id="top" class="bg-green-50 text-gray-800 ssnc-consultation ssnc-immersive">
 
   <!-- Navbar -->
   <!-- SSNC-SHARED-HEADER:START -->
@@ -41,7 +43,7 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
     <a class="ssnc-brand" href="index.html" aria-label="Shree Sahaj Nature Cure Foundation — Home">
       <img class="ssnc-brand-logo" src="images/optimized/ComLogo.webp" width="78" height="62" alt="SSNC Foundation logo" decoding="async" fetchpriority="high">
       <span class="ssnc-brand-copy">
-        <span class="ssnc-brand-name">Shree Sahaj Nature Cure Foundation</span>
+        <span class="ssnc-brand-name">Shree Sahaj Nature<br>Cure Foundation</span><span class="im-cin">CIN: U86900CT2026NPL020841</span>
       </span>
     </a>
     <nav class="ssnc-desktop-nav" aria-label="Main navigation">
@@ -49,8 +51,8 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
       <a href="about.html">About</a>
       <a href="legacy.html">Legacy</a>
       <a href="services.html">Services</a>
-      <a href="Education.html">Education</a>
-      <a href="Consultation.html" aria-current="page">Consultation</a>
+
+      <a class="im-nav-cta" href="Consultation.html" aria-current="page">Consultation</a>
     </nav>
     <details class="ssnc-mobile-menu">
       <summary aria-label="Toggle navigation menu">
@@ -62,8 +64,8 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
         <a href="about.html">About</a>
         <a href="legacy.html">Legacy</a>
         <a href="services.html">Services</a>
-        <a href="Education.html">Education</a>
-        <a href="Consultation.html" aria-current="page">Consultation</a>
+
+        <a class="im-nav-cta" href="Consultation.html" aria-current="page">Consultation</a>
       </nav>
     </details>
   </div>
@@ -72,15 +74,16 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 
 
 
+
   <!-- Booking Form -->
-  <main class="max-w-2xl mx-auto px-4 py-16 pt-32">
+  <main id="main-content" class="im-consultation max-w-2xl mx-auto px-4 py-16 pt-32">
     <h1 class="text-4xl font-bold text-green-800 mb-2 text-center">Book an Appointment</h1>
-    <p class="text-center text-sm text-gray-600 mb-6 max-w-xl mx-auto">All consultations and services are available at nominal charges. Fill in your details below and our team will get in touch to confirm your appointment.</p>
+    <p class="text-center text-sm text-gray-600 mb-6 max-w-xl mx-auto">Contact our team for applicable charges and service availability. Fill in your details below and our team will get in touch to confirm your appointment.</p>
     <form action="https://formspree.io/f/xyzdjoea" method="POST" class="space-y-4 bg-green-50 p-6 rounded-lg shadow">
-      <input type="text" name="name" placeholder="Full Name" required class="w-full p-3 border rounded">
-      <input type="email" name="email" placeholder="Email Address" required class="w-full p-3 border rounded">
-      <input type="tel" name="phone" placeholder="Phone Number" required class="w-full p-3 border rounded">
-      <select name="service" class="w-full p-3 border rounded">
+      <label for="im-name">Full name</label><input id="im-name" autocomplete="name" type="text" name="name" placeholder="Full Name" required class="w-full p-3 border rounded">
+      <label for="im-email">Email address</label><input id="im-email" autocomplete="email" type="email" name="email" placeholder="Email Address" required class="w-full p-3 border rounded">
+      <label for="im-phone">Phone number</label><input id="im-phone" autocomplete="tel" type="tel" name="phone" placeholder="Phone Number" required class="w-full p-3 border rounded">
+      <label for="im-service">Preferred service</label><select id="im-service" name="service" class="w-full p-3 border rounded">
         <option value="">Select a Service</option>
         <option>Free Counselling</option>
         <option>Natural Therapies</option>
@@ -90,65 +93,23 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
         <option>Accupressure</option>
         <option>Physiotherapy</option>
       </select>
-      <textarea name="notes" rows="3" placeholder="Additional Notes" class="w-full p-3 border rounded"></textarea>
+      <label for="im-notes">Additional notes (optional)</label><p class="im-form-note">Please avoid including sensitive medical or financial information in this enquiry.</p><textarea id="im-notes" name="notes" rows="3" placeholder="Additional Notes" class="w-full p-3 border rounded"></textarea>
       <button type="submit" class="w-full bg-green-600 text-white py-3 rounded hover:bg-green-700">Submit</button>
     </form>
   </main>
 
 
-  <!-- Testimonials Content -->
-  <section id="testimonials" class="max-w-5xl mx-auto px-4 py-16">
-    <h1 class="text-4xl font-bold text-green-800 mb-6 text-center">Testimonials</h1>
-    <div class="space-y-6">
-      <blockquote class="bg-green-50 p-4 rounded shadow">“The mud therapy helped me regain energy and reduced my joint pain significantly.”<br><strong>– Anjali </strong></blockquote>
-      <blockquote class="bg-green-50 p-4 rounded shadow">“Yoga and detox sessions were transformative. Peaceful and professional environment.”<br><strong>– Surbhi </strong></blockquote>
-      <blockquote class="bg-green-50 p-4 rounded shadow">“The 3rd Eye Healing gave me clarity and calm like never before.”<br><strong>– Priya </strong></blockquote>
-    </div>
-    <p class="text-center text-sm text-gray-600 mt-8">More patient stories are being added regularly. If our services have made a difference for you, we'd love to hear about it — share your experience in the notes section of the appointment form above.</p>
-  </section>
-
-  
-  
-  <!-- Quote Ribbon -->
-  <section class="relative quote-bg text-white text-center py-24">
-    <div class="absolute inset-0 bg-black opacity-50"></div>
-    <h2 class="relative text-3xl font-semibold max-w-3xl mx-auto drop-shadow-md px-4 z-10">
-      “Healing begins the moment someone truly listens—with patience, compassion, and the wisdom of nature.”
-    </h2>
-  </section>
-
-  
-  <!-- Motivational Highlight Section -->
-  <section class="ssnc-motivation bg-green-50 text-center py-24 px-6">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="text-3xl font-semibold text-green-800 mb-6">“Let food be thy medicine and medicine be thy food.”</h2>
-      <p class="text-lg">We believe in the power of nature, the wisdom of tradition, and the strength of the inner spirit.</p>
-    </div>
-  </section>
-
+  <section class="im-contact-block"><h2>Contact the Foundation</h2><p>309, Sadar Bazar, Durg – 491001, Chhattisgarh, India</p><p><a href="tel:+917828299487">+91 78282 99487</a> · <a href="tel:+917587443583">+91 75874 43583</a></p><a href="mailto:ssncfoun@gmail.com">ssncfoun@gmail.com</a></section>
 <!-- Footer -->
 <!-- SSNC-SHARED-FOOTER:START -->
-<footer class="ssnc-footer">
-  <div class="ssnc-footer-main">
-    <a class="ssnc-footer-logo-link" href="index.html" aria-label="Return to SSNC Foundation homepage">
-      <img class="ssnc-footer-logo" src="images/optimized/brandlogo-ssnc-fc343c1-480.webp" width="145" height="115" loading="lazy" decoding="async" alt="Shree Sahaj Nature Cure Foundation logo">
-    </a>
-    <h2>SHREE SAHAJ NATURE CURE FOUNDATION</h2>
-    <p class="ssnc-cin">CIN: U86900CT2026NPL020841</p>
-    <address class="ssnc-contact">
-      <p>📍 309, Sadar Bazar, Durg – 491001, Chhattisgarh, India</p>
-      <div class="ssnc-contact-links">
-        <a href="mailto:ssncfoun@gmail.com" aria-label="Email SSNC Foundation">✉ ssncfoun@gmail.com</a>
-        <a href="tel:+917587443583" aria-label="Call SSNC Foundation">☎ +91 75874 43583</a>
-      </div>
-    </address>
-    <p class="ssnc-story">A journey rooted since 2010. <a href="legacy.html">Read our full story.</a></p>
-  </div>
-  <div class="ssnc-footer-art">
-    <img src="images/optimized/sun-salutation1-16afe06-1600.webp" width="1600" height="186" loading="lazy" decoding="async" alt="Decorative silhouettes illustrating yoga poses">
-  </div>
-  <div class="ssnc-footer-bottom">© 2026 Shree Sahaj Nature Cure Foundation. All rights reserved.</div>
-</footer>
+<footer class="ssnc-footer im-min-footer"><div class="im-footer-inner"><a href="index.html" class="im-footer-brand"><img src="images/optimized/ComLogo.webp" width="78" height="62" alt="SSNC Foundation logo" loading="lazy"><span><strong>Shree Sahaj Nature Cure Foundation</strong><small>CIN: U86900CT2026NPL020841</small></span></a>
+<nav aria-label="Footer navigation"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="legacy.html">Legacy</a>
+<a href="services.html">Services</a>
+<a href="Consultation.html" class="im-nav-cta">Consultation</a></nav>
+<address>309, Sadar Bazar, Durg – 491001, Chhattisgarh, India<br><a href="mailto:ssncfoun@gmail.com">ssncfoun@gmail.com</a> · <a href="tel:+917828299487">+91 78282 99487</a> · <a href="tel:+917587443583">+91 75874 43583</a></address>
+<div class="im-footer-bottom"><span>© 2026 Shree Sahaj Nature Cure Foundation. All rights reserved.</span><a href="#top">Back to top ↑</a></div></div></footer>
 <!-- SSNC-SHARED-FOOTER:END -->
 
 
@@ -156,17 +117,5 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 <!-- <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> -->
 
 
-  <!-- Swiper Script -->
-  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-  <script>
-    new Swiper('.swiper-container', {
-      loop: true,
-      autoplay: {
-        delay: 4000,
-        disableOnInteraction: false,
-      },
-      effect: 'fade',
-    });
-  </script>
-</body>
+  </body>
 </html>

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Keep the seven static pages' common header/footer synchronized with partials."""
+"""Keep the five static pages' common header/footer synchronized with partials."""
 from pathlib import Path
 import re
 root=Path(__file__).resolve().parents[1]
-pages=["index.html","about.html","services.html","legacy.html","Consultation.html","Education.html"]
+pages=["index.html","about.html","services.html","legacy.html","Consultation.html"]
 header=(root/"partials/header.html").read_text(encoding="utf-8").strip()
 footer=(root/"partials/footer.html").read_text(encoding="utf-8").strip()
 for name in pages:

@@ -164,15 +164,17 @@ body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8
 .root-note-line { display:block; }
   </style>
   <link rel="stylesheet" href="assets/mobile.css">
+  <link rel="stylesheet" href="assets/immersive.css">
+  <script defer src="assets/immersive.js"></script>
 </head>
-<body class="ssnc-legacy">
+<body id="top" class="ssnc-legacy ssnc-immersive">
 <!-- SSNC-SHARED-HEADER:START -->
 <header class="ssnc-header">
   <div class="ssnc-header-inner">
     <a class="ssnc-brand" href="index.html" aria-label="Shree Sahaj Nature Cure Foundation — Home">
       <img class="ssnc-brand-logo" src="images/optimized/ComLogo.webp" width="78" height="62" alt="SSNC Foundation logo" decoding="async" fetchpriority="high">
       <span class="ssnc-brand-copy">
-        <span class="ssnc-brand-name">Shree Sahaj Nature Cure Foundation</span>
+        <span class="ssnc-brand-name">Shree Sahaj Nature<br>Cure Foundation</span><span class="im-cin">CIN: U86900CT2026NPL020841</span>
       </span>
     </a>
     <nav class="ssnc-desktop-nav" aria-label="Main navigation">
@@ -180,8 +182,8 @@ body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8
       <a href="about.html">About</a>
       <a href="legacy.html" aria-current="page">Legacy</a>
       <a href="services.html">Services</a>
-      <a href="Education.html">Education</a>
-      <a href="Consultation.html">Consultation</a>
+
+      <a class="im-nav-cta" href="Consultation.html">Consultation</a>
     </nav>
     <details class="ssnc-mobile-menu">
       <summary aria-label="Toggle navigation menu">
@@ -193,18 +195,19 @@ body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8
         <a href="about.html">About</a>
         <a href="legacy.html" aria-current="page">Legacy</a>
         <a href="services.html">Services</a>
-        <a href="Education.html">Education</a>
-        <a href="Consultation.html">Consultation</a>
+
+        <a class="im-nav-cta" href="Consultation.html">Consultation</a>
       </nav>
     </details>
   </div>
 </header>
 <!-- SSNC-SHARED-HEADER:END -->
+
 <main class="story-page" id="main-content">
   <section class="story-hero" aria-labelledby="hero-title">
     <div class="hero-exposure hero-exposure--left" aria-hidden="true"><img src="images/optimized/naturopathyday6-cfe8ffa-480.webp" alt="Naturopathy and community awareness activity" loading="lazy" decoding="async" class="" width="800" height="600"><img src="images/optimized/bcampaigns4-40dbba1-480.webp" alt="Blood donation and social welfare initiative" loading="lazy" decoding="async" class="" width="800" height="600"></div>
     <div class="hero-exposure hero-exposure--right" aria-hidden="true"><img src="images/optimized/campaigns5-0fc66db-480.webp" alt="Community service event" loading="lazy" decoding="async" class="" width="800" height="600"></div>
-    <div class="story-hero-inner">
+    <div class="story-hero-inner"><div class="im-living-tree" data-im-tree aria-hidden="true"><svg viewBox="0 0 360 240" role="presentation"><g fill="none" stroke="#c5a66b" stroke-linecap="round"><path pathLength="1" class="im-tree-line" stroke-width="5" d="M180 205 Q162 155 180 95 L180 25"/><path pathLength="1" class="im-tree-line" stroke-width="3" d="M177 158 Q116 120 57 60 M178 120 Q140 65 115 23 M181 108 Q220 65 253 28 M181 151 Q247 110 308 55 M175 168 Q110 183 38 128 M182 169 Q250 185 323 124"/><path pathLength="1" class="im-tree-line" stroke-width="2" d="M180 205 Q123 205 75 230 M180 205 Q231 207 285 230 M180 205 L180 238"/></g><g fill="#8fa58b"><ellipse cx="57" cy="60" rx="13" ry="6" transform="rotate(-35 57 60)"/><ellipse cx="115" cy="23" rx="13" ry="6" transform="rotate(-35 115 23)"/><ellipse cx="253" cy="28" rx="13" ry="6" transform="rotate(-35 253 28)"/><ellipse cx="308" cy="55" rx="13" ry="6" transform="rotate(-35 308 55)"/><ellipse cx="38" cy="128" rx="13" ry="6" transform="rotate(-35 38 128)"/><ellipse cx="323" cy="124" rx="13" ry="6" transform="rotate(-35 323 124)"/><ellipse cx="180" cy="25" rx="13" ry="6" transform="rotate(-35 180 25)"/><ellipse cx="126" cy="99" rx="13" ry="6" transform="rotate(-35 126 99)"/><ellipse cx="237" cy="99" rx="13" ry="6" transform="rotate(-35 237 99)"/><ellipse cx="93" cy="133" rx="13" ry="6" transform="rotate(-35 93 133)"/><ellipse cx="276" cy="133" rx="13" ry="6" transform="rotate(-35 276 133)"/></g></svg><span>Rooted in 2010</span></div>
       <span class="story-eyebrow">A living legacy of service</span>
       <h1 id="hero-title">From Roots to<br>Branches of Hope</h1>
       <p>A journey of naturopathy, yoga and social welfare in Durg, growing from the work of Shree Sahaj Naturopathy &amp; Yoga Center into a wider commitment to serving humanity.</p>
@@ -335,7 +338,7 @@ body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8
       <p>Follow the tree from its newest branches in 2026 downward through documented activities to the earliest surviving photographs in 2012.</p>
     </div>
     <p class="tree-guide">Present → Past · Only years supported by dated photo filenames are illustrated</p>
-    <div class="story-trunk"><article class="chapter " id="year-2026">
+    <nav class="im-year-nav" aria-label="Jump to a year"><a href="#year-2026">2026</a><a href="#year-2025">2025</a><a href="#year-2024">2024</a><a href="#year-2023">2023</a><a href="#year-2022">2022</a><a href="#year-2021">2021</a><a href="#year-2020">2020</a><a href="#year-2019">2019</a><a href="#year-2015">2015</a><a href="#year-2012">2012</a></nav><div class="story-trunk"><article class="chapter " id="year-2026">
   <span class="chapter-node" aria-hidden="true">✦</span>
   <div class="chapter-copy"><span class="chapter-year">2026</span>
       <h3>The mission grows</h3><p>Yoga, community participation and the new Foundation chapter continue a longer tradition of service. The Foundation was incorporated in 2026.</p></div>
@@ -411,31 +414,18 @@ body { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; background:#f8
       <a href="images/legacy/2012-1.webp" class="photo-slice photo-slice-1" data-lightbox aria-label="Enlarge Early community gathering photographed in 2012"><img src="images/legacy/2012-1.webp" alt="Early community gathering photographed in 2012" loading="lazy" decoding="async" class="" width="800" height="600"></a>
 <a href="images/legacy/2012-2.webp" class="photo-slice photo-slice-2" data-lightbox aria-label="Enlarge Community members photographed in 2012"><img src="images/legacy/2012-2.webp" alt="Community members photographed in 2012" loading="lazy" decoding="async" class="" width="800" height="600"></a><span class="chapter-photo-sheen" aria-hidden="true"></span></div>
 </article></div>
-    <div class="root-note"><span class="root-note-line"><strong>The historical distinction matters:</strong> The earlier centre’s work began in 2012 as Shree Sahaj Naturopathy &amp; Yoga Centre.</span><span class="root-note-line">*Events shown here belong to the centre’s preceding history, not to the Foundation as an incorporated company.</span></div>
+    <div class="root-note"><span class="root-note-line"><strong>The historical distinction matters:</strong> The original Shree Sahaj Naturopathy &amp; Yoga Center was established in 2010; the earliest available photographs date from 2012.</span><span class="root-note-line">Pre-incorporation events belong to the centre’s preceding history. Shree Sahaj Nature Cure Foundation was incorporated in 2026.</span></div>
   </section>
 </main>
 <!-- SSNC-SHARED-FOOTER:START -->
-<footer class="ssnc-footer">
-  <div class="ssnc-footer-main">
-    <a class="ssnc-footer-logo-link" href="index.html" aria-label="Return to SSNC Foundation homepage">
-      <img class="ssnc-footer-logo" src="images/optimized/brandlogo-ssnc-fc343c1-480.webp" width="145" height="115" loading="lazy" decoding="async" alt="Shree Sahaj Nature Cure Foundation logo">
-    </a>
-    <h2>SHREE SAHAJ NATURE CURE FOUNDATION</h2>
-    <p class="ssnc-cin">CIN: U86900CT2026NPL020841</p>
-    <address class="ssnc-contact">
-      <p>📍 309, Sadar Bazar, Durg – 491001, Chhattisgarh, India</p>
-      <div class="ssnc-contact-links">
-        <a href="mailto:ssncfoun@gmail.com" aria-label="Email SSNC Foundation">✉ ssncfoun@gmail.com</a>
-        <a href="tel:+917587443583" aria-label="Call SSNC Foundation">☎ +91 75874 43583</a>
-      </div>
-    </address>
-    <p class="ssnc-story">A journey rooted since 2010. <a href="legacy.html">Read our full story.</a></p>
-  </div>
-  <div class="ssnc-footer-art">
-    <img src="images/optimized/sun-salutation1-16afe06-1600.webp" width="1600" height="186" loading="lazy" decoding="async" alt="Decorative silhouettes illustrating yoga poses">
-  </div>
-  <div class="ssnc-footer-bottom">© 2026 Shree Sahaj Nature Cure Foundation. All rights reserved.</div>
-</footer>
+<footer class="ssnc-footer im-min-footer"><div class="im-footer-inner"><a href="index.html" class="im-footer-brand"><img src="images/optimized/ComLogo.webp" width="78" height="62" alt="SSNC Foundation logo" loading="lazy"><span><strong>Shree Sahaj Nature Cure Foundation</strong><small>CIN: U86900CT2026NPL020841</small></span></a>
+<nav aria-label="Footer navigation"><a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="legacy.html">Legacy</a>
+<a href="services.html">Services</a>
+<a href="Consultation.html" class="im-nav-cta">Consultation</a></nav>
+<address>309, Sadar Bazar, Durg – 491001, Chhattisgarh, India<br><a href="mailto:ssncfoun@gmail.com">ssncfoun@gmail.com</a> · <a href="tel:+917828299487">+91 78282 99487</a> · <a href="tel:+917587443583">+91 75874 43583</a></address>
+<div class="im-footer-bottom"><span>© 2026 Shree Sahaj Nature Cure Foundation. All rights reserved.</span><a href="#top">Back to top ↑</a></div></div></footer>
 <!-- SSNC-SHARED-FOOTER:END -->
 <div class="photo-lightbox" id="photo-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged historical photograph" aria-hidden="true">
   <button type="button" id="photo-close" aria-label="Close enlarged photograph">&times;</button>
