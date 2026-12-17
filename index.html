@@ -58,6 +58,67 @@ header nav{display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center}heade
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
   <link rel="stylesheet" href="assets/mobile.css">
+  
+<!-- Soft Beige Cinematic Slideshow Appearance -->
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* Slideshow image container */
+.ssnc-home-hero .swiper-slide {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Slightly dimmed and softened background */
+.ssnc-home-hero .swiper-slide > img {
+    filter: brightness(0.85)
+            saturate(0.85)
+            blur(1px);
+    position: relative;
+    z-index: 0;
+}
+
+/* Subtle warm beige overlay */
+.ssnc-home-hero .swiper-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(214, 195, 165, 0.15),
+        rgba(214, 195, 165, 0.30)
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Keep animated text above the overlay */
+.ssnc-home-hero .swiper-slide > div.absolute {
+    z-index: 2 !important;
+}
+
+/* Elegant Playfair Display typography */
+body.ssnc-home .ssnc-home-hero .swiper-slide h2 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+    color: #FAF8F2 !important;
+    line-height: 1.20 !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Quote attribution */
+body.ssnc-home .ssnc-home-hero .swiper-slide p {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    color: #FAF8F2 !important;
+}
+
+</style>
 </head>
 <body class="text-gray-800 ssnc-home">
 
