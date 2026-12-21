@@ -11,14 +11,34 @@ body { min-width: 0; overflow-x: clip; }
     right: auto;
     z-index: 100;
     width: 100%;
-    background: var(--ssnc-header);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 2px 7px rgba(24, 65, 35, 0.13);
+
+    background: linear-gradient(
+        115deg,
+        var(--ssnc-header),
+        rgba(234, 251, 233, 0.55)
+    );
+
+    backdrop-filter: blur(6px) saturate(1.15);
+    -webkit-backdrop-filter: blur(6px) saturate(1.15);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+
+    box-shadow: 0 4px 16px rgba(24, 65, 35, 0.10);
 }
 .ssnc-header-inner { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between; gap: clamp(.8rem,2vw,1.8rem); max-width: 1440px; margin: 0 auto; padding: .7rem clamp(.75rem,2.1vw,1.7rem) !important; }
 .ssnc-brand { display:flex; align-items:center; gap: .8rem; color: var(--ssnc-green); text-decoration:none; min-width: 0; max-width: 510px; flex: 0 1 510px; }
-.ssnc-brand-logo { display:block; width: 66px !important; height: auto !important; max-height: 64px; flex: 0 0 auto; object-fit:contain; background:#fff; border-radius: 50%; padding:.15rem; box-shadow: 0 2px 6px #1e512332; }
+.ssnc-brand-logo {
+    display: block;
+    width: 66px !important;
+    height: auto !important;
+    max-height: 66px;
+    flex: 0 0 auto;
+    object-fit: contain;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
 .ssnc-brand-copy { display:flex; flex-direction:column; min-width:0; gap: .16rem; }
 .ssnc-brand-name { font: bold clamp(1.16rem,1.8vw,1.75rem)/1.18 Georgia, 'Times New Roman', serif; color:var(--ssnc-green); letter-spacing: .01em; }
 .ssnc-brand-subtitle { font-size: clamp(.68rem,.92vw,.8rem); font-style:italic; line-height:1.25; color:#276c43; }
@@ -74,48 +94,82 @@ body { min-width: 0; overflow-x: clip; }
   .ssnc-footer-art img { max-height:none; }
 }
 
+/* ========================================== */
+/* DESKTOP HEADER                             */
+/* ========================================== */
 
-/* Desktop header logo and single-line name */
 @media (min-width: 1200px) {
 
-  .ssnc-header-inner {
-    max-width: 1680px;
-    padding-left: 42px !important;
-    padding-right: 24px !important;
-    padding-top: 16px !important;
-    padding-bottom: 16px !important;
+    .ssnc-header-inner {
+        max-width: 1680px;
+        padding: 16px 24px 16px 42px !important;
+    }
+
+    .ssnc-brand {
+        max-width: none;
+        flex: 0 1 auto;
+        transform: none !important;
+    }
+
+    .ssnc-brand-logo {
+        width: 100px !important;
+        height: auto !important;
+        max-height: 100px;
+    }
+
+    .ssnc-brand-name {
+        font-size: clamp(1.5rem, 1.8vw, 1.85rem);
+        white-space: nowrap;
+    }
+
+    .ssnc-header .ssnc-desktop-nav {
+        flex: 0 0 auto;
+
+        font-size: 1.02rem;
+
+        margin-right: clamp(
+            0px,
+            calc(50vw - 650px),
+            100px
+        ) !important;
+    }
+
 }
 
-  .ssnc-brand {
-    max-width: none;
-    flex: 0 1 auto;
-    transform: none !important;
-  }
+/* ========================================== */
+/* TRANSPARENT HEADER OVER HOMEPAGE SLIDES    */
+/* ========================================== */
 
-  .ssnc-brand-logo {
-    width: 76px !important;
-    height: auto !important;
-    max-height: 76px;
-  }
+@media (min-width: 1200px) and (min-height: 650px) {
 
-  .ssnc-brand-name {
-    font-size: clamp(1.5rem, 1.8vw, 1.85rem);
-    white-space: nowrap;
-  }
+    body.ssnc-home {
+        --ssnc-glass-header-height: 136px;
+    }
 
-  .ssnc-header .ssnc-desktop-nav {
-    flex: 0 0 auto;
-  }
+    body.ssnc-home .ssnc-header {
+        height: var(--ssnc-glass-header-height);
+        margin-bottom: calc(-1 * var(--ssnc-glass-header-height));
+        box-sizing: border-box;
+    }
+
+    body.ssnc-home .ssnc-header-inner {
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Protect slide 4 upper quotation */
+    body.ssnc-home .ssnc-dual-quote > div.absolute.inset-0:first-of-type {
+        padding-top: max(10%, 200px) !important;
+    }
+
+    /* Preserve slide 5 image and text alignment */
+    body.ssnc-home .ssnc-home-hero .chakra-slide {
+        box-sizing: border-box;
+        padding-top: var(--ssnc-glass-header-height);
+    }
 
 }
 
-
-/* Move logo and foundation name right on wide desktops only */
-@media (min-width: 1600px) {
-  .ssnc-header-inner > .ssnc-brand {
-    margin-left: 180px !important;
-  }
-}
 /* ========================================== */
 /* NAVIGATION CLICK FEEDBACK                  */
 /* ========================================== */
