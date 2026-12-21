@@ -1,10 +1,21 @@
 /* SSNC shared navigation and footer — single source for all seven pages. */
-:root { --ssnc-green: #165c37; --ssnc-header: #dcfce7; --ssnc-ink: #193e29; }
+:root { --ssnc-green: #165c37; --ssnc-header: rgba(49, 86, 64, 0.55); --ssnc-ink: #193e29; }
 html { scroll-padding-top: 90px; }
 body { min-width: 0; overflow-x: clip; }
 #main-content, main { min-width: 0; }
 :where(main h1, main h2, main h3, main section[id]) { scroll-margin-top: 90px; }
-.ssnc-header { position: sticky !important; top: 0; left: auto; right: auto; z-index: 100; width: 100%; background: var(--ssnc-header); box-shadow: 0 2px 7px rgba(24,65,35,.13); }
+.ssnc-header {
+    position: sticky !important;
+    top: 0;
+    left: auto;
+    right: auto;
+    z-index: 100;
+    width: 100%;
+    background: var(--ssnc-header);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 7px rgba(24, 65, 35, 0.13);
+}
 .ssnc-header-inner { display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: space-between; gap: clamp(.8rem,2vw,1.8rem); max-width: 1440px; margin: 0 auto; padding: .7rem clamp(.75rem,2.1vw,1.7rem) !important; }
 .ssnc-brand { display:flex; align-items:center; gap: .8rem; color: var(--ssnc-green); text-decoration:none; min-width: 0; max-width: 510px; flex: 0 1 510px; }
 .ssnc-brand-logo { display:block; width: 66px !important; height: auto !important; max-height: 64px; flex: 0 0 auto; object-fit:contain; background:#fff; border-radius: 50%; padding:.15rem; box-shadow: 0 2px 6px #1e512332; }
@@ -102,4 +113,39 @@ body { min-width: 0; overflow-x: clip; }
   .ssnc-header-inner > .ssnc-brand {
     margin-left: 180px !important;
   }
+}
+/* ========================================== */
+/* NAVIGATION CLICK FEEDBACK                  */
+/* ========================================== */
+
+.ssnc-header nav a {
+    position: relative;
+    border-radius: 10px;
+    transition: background-color 0.18s ease,
+                box-shadow 0.18s ease,
+                transform 0.12s ease;
+}
+
+/* Square tap-highlight when pressed */
+.ssnc-header nav a:active {
+    background-color: rgba(250, 248, 242, 0.45);
+    box-shadow: 0 0 12px 3px rgba(250, 248, 242, 0.45);
+    transform: scale(0.94);
+}
+
+/* Improve text contrast */
+.ssnc-header .ssnc-brand-name,
+.ssnc-header nav a {
+    color: #123220;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .ssnc-header nav a {
+        transition: none;
+    }
+
+    .ssnc-header nav a:active {
+        transform: none;
+    }
 }
