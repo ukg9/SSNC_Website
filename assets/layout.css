@@ -1,5 +1,5 @@
 /* SSNC shared navigation and footer — single source for all seven pages. */
-:root { --ssnc-green: #165c37; --ssnc-header: rgba(49, 86, 64, 0.55); --ssnc-ink: #193e29; }
+:root { --ssnc-green: #165c37; --ssnc-header: rgba(255, 242, 216, 0.60); --ssnc-ink: #193e29; }
 html { scroll-padding-top: 90px; }
 body { min-width: 0; overflow-x: clip; }
 #main-content, main { min-width: 0; }
@@ -82,7 +82,9 @@ body { min-width: 0; overflow-x: clip; }
     max-width: 1680px;
     padding-left: 42px !important;
     padding-right: 24px !important;
-  }
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+}
 
   .ssnc-brand {
     max-width: none;
