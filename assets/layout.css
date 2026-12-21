@@ -39,7 +39,7 @@ body { min-width: 0; overflow-x: clip; }
     padding: 0;
     box-shadow: none;
 }
-.ssnc-brand-copy { display:flex; flex-direction:column; min-width:0; gap: .16rem; }
+.ssnc-brand-copy { display:flex; flex-direction:column; min-width:0; gap: .42rem; }
 .ssnc-brand-name { font: bold clamp(1.16rem,1.8vw,1.75rem)/1.18 Georgia, 'Times New Roman', serif; color:var(--ssnc-green); letter-spacing: .01em; }
 .ssnc-brand-subtitle {
     font-family: Georgia, 'Times New Roman', serif;
@@ -120,9 +120,9 @@ body { min-width: 0; overflow-x: clip; }
     }
 
     .ssnc-brand-logo {
-        width: 115px !important;
+        width: 125px !important;
         height: auto !important;
-        max-height: 115px;
+        max-height: 132px;
     }
 
     .ssnc-brand-name {
