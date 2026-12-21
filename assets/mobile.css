@@ -35,7 +35,6 @@
   body.ssnc-home .ssnc-home-hero .swiper-slide .quote-right {
     position:relative !important; inset:auto !important; top:auto !important; left:auto !important; right:auto !important;
     display:block; width:100%; max-width:100% !important; min-width:0; margin:0 !important; padding:0 !important;
-    opacity:1 !important; transform:none !important; translate:none !important;
     text-align:left !important; color:#fff !important;
     font-family: system-ui,-apple-system,"Segoe UI",sans-serif !important; line-height:1.45 !important;
   }
@@ -173,3 +172,161 @@
   body.ssnc-home .ssnc-home-hero .quote-left,
   body.ssnc-home .ssnc-home-hero .quote-right { transition:none !important; animation:none !important; }
 }
+
+/* ========================================== */
+/* SSNC MOBILE HOMEPAGE REFINEMENTS           */
+/* ========================================== */
+
+@media (max-width: 767px) {
+
+    /* SLIDE 1 — Yoga quotation on the right */
+
+    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider1"]) > div.absolute.inset-0 {
+        inset: 0 !important;
+        height: 100% !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        padding: 1rem 5% !important;
+
+        background: linear-gradient(
+            to left,
+            rgba(0, 0, 0, 0.27),
+            transparent 70%
+        ) !important;
+    }
+
+    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider1"]) .quote-slide {
+        width: 54%;
+        max-width: 54% !important;
+    }
+
+
+    /* SLIDE 2 — Display the full massage image */
+
+    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) {
+        background: #193E29;
+    }
+
+    body.ssnc-home .ssnc-home-hero .swiper-slide > img[alt="slider2"] {
+        height: 56% !important;
+        width: 100%;
+        object-fit: contain !important;
+        object-position: center !important;
+        background: #D4C3A7;
+    }
+
+    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) > div.absolute.inset-0 {
+        height: 44% !important;
+        padding: 0.65rem 1rem !important;
+        align-items: center !important;
+        background: transparent !important;
+    }
+
+    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) h2 {
+        font-size: clamp(0.94rem, 4vw, 1.10rem) !important;
+        line-height: 1.3 !important;
+    }
+
+
+    /* SLIDE 5 — Move affirmation upwards */
+
+    body.ssnc-home .ssnc-home-hero .chakra-affirmation {
+        translate: 0 -65px;
+    }
+
+    /* Prevent chakra labels from clipping at the edges */
+
+    body.ssnc-home .ssnc-home-hero .chakra-left,
+    body.ssnc-home .ssnc-home-hero .chakra-right {
+        translate: 0 0;
+        font-size: 44px;
+    }
+
+
+    /* COMMUNITY MISSION — Compact botanical cards */
+
+    .ssnc-community-mission {
+        padding: 2.5rem 1rem !important;
+
+        background: linear-gradient(
+            180deg,
+            #F5F9ED,
+            #EAF5DC
+        );
+    }
+
+    .ssnc-community-mission > .grid {
+        gap: 1rem !important;
+        margin-top: 1.5rem !important;
+    }
+
+    .ssnc-community-mission .grid > div {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        column-gap: 1rem;
+        row-gap: 0.45rem;
+
+        text-align: left;
+        padding: 1.15rem !important;
+        border: none !important;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(49, 86, 64, 0.10);
+    }
+
+    /* Community Health Camps card */
+
+    .ssnc-community-mission .grid > div:first-child {
+        background: linear-gradient(135deg, #FFF2D8, #F0E1BF);
+        border-left: 4px solid #B89B54 !important;
+    }
+
+    /* Awareness & Education card */
+
+    .ssnc-community-mission .grid > div:last-child {
+        background: linear-gradient(135deg, #E7F3D9, #D1E6C0);
+        border-left: 4px solid #315640 !important;
+    }
+
+    /* Circular icon holder */
+
+    .ssnc-community-mission .grid > div > i {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+
+        border-radius: 50%;
+        background: #315640;
+        color: #FAF8F2 !important;
+
+        font-size: 21px !important;
+        margin: 0 !important;
+    }
+
+    .ssnc-community-mission .grid h3 {
+        grid-column: 2;
+        margin: 0 !important;
+        font-family: Georgia, serif;
+        font-size: 1.12rem !important;
+        color: #23552D;
+    }
+
+    .ssnc-community-mission .grid p {
+        grid-column: 2;
+        font-size: 0.86rem !important;
+        line-height: 1.55;
+    }
+
+}
+
+
+
+
+
+
+
+
+
