@@ -137,40 +137,6 @@ body { min-width: 0; overflow-x: clip; }
 }
 
 /* ========================================== */
-/* TRANSPARENT HEADER OVER HOMEPAGE SLIDES    */
-/* ========================================== */
-
-@media (min-width: 1200px) and (min-height: 650px) {
-
-    body.ssnc-home {
-        --ssnc-glass-header-height: 136px;
-    }
-
-    body.ssnc-home .ssnc-header {
-        height: var(--ssnc-glass-header-height);
-        margin-bottom: calc(-1 * var(--ssnc-glass-header-height));
-        box-sizing: border-box;
-    }
-
-    body.ssnc-home .ssnc-header-inner {
-        height: 100%;
-        box-sizing: border-box;
-    }
-
-    /* Protect slide 4 upper quotation */
-    body.ssnc-home .ssnc-dual-quote > div.absolute.inset-0:first-of-type {
-        padding-top: max(10%, 200px) !important;
-    }
-
-    /* Preserve slide 5 image and text alignment */
-    body.ssnc-home .ssnc-home-hero .chakra-slide {
-        box-sizing: border-box;
-        padding-top: var(--ssnc-glass-header-height);
-    }
-
-}
-
-/* ========================================== */
 /* NAVIGATION CLICK FEEDBACK                  */
 /* ========================================== */
 
