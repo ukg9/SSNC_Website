@@ -40,11 +40,11 @@ body { min-width: 0; overflow-x: clip; }
     box-shadow: none;
 }
 .ssnc-brand-copy { display:flex; flex-direction:column; min-width:0; gap: .42rem; }
-.ssnc-brand-name { font: bold clamp(1.16rem,1.8vw,1.75rem)/1.18 Georgia, 'Times New Roman', serif; color:var(--ssnc-green); letter-spacing: .01em; }
+.ssnc-brand-name { font: bold clamp(1.16rem,1.8vw,1.75rem)/1.18 Georgia, 'Times New Roman', serif; color:var(--ssnc-green); letter-spacing: .01em; text-transform: uppercase; }
 .ssnc-brand-subtitle {
     font-family: Georgia, 'Times New Roman', serif;
     font-size: clamp(0.70rem, 0.85vw, 0.83rem);
-    font-weight: 600;
+    font-weight: 400;
     font-style: italic;
     letter-spacing: 0.08em;
     color: #48643A;
