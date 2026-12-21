@@ -186,7 +186,7 @@
         height: 100% !important;
         align-items: center !important;
         justify-content: flex-end !important;
-        padding: 1rem 5% !important;
+        padding: 1rem 2% !important;
 
         background: linear-gradient(
             to left,
@@ -196,42 +196,49 @@
     }
 
     body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider1"]) .quote-slide {
-        width: 54%;
-        max-width: 54% !important;
+        width: 45%;
+        max-width: 45% !important;
     }
 
 
-    /* SLIDE 2 — Display the full massage image */
+   /* SLIDE 2 — Full image with overlaid quotations */
 
-    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) {
-        background: #193E29;
-    }
+body.ssnc-home .ssnc-home-hero .swiper-slide > img[alt="slider2"] {
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 100% center !important;
+}
 
-    body.ssnc-home .ssnc-home-hero .swiper-slide > img[alt="slider2"] {
-        height: 56% !important;
-        width: 100%;
-        object-fit: contain !important;
-        object-position: center !important;
-        background: #D4C3A7;
-    }
+/* Position quotations over the lower part of the image */
 
-    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) > div.absolute.inset-0 {
-        height: 44% !important;
-        padding: 0.65rem 1rem !important;
-        align-items: center !important;
-        background: transparent !important;
-    }
+body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) > div.absolute.inset-0 {
+    inset: 0 !important;
+    height: 100% !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    padding: 1rem 5% 1.5rem !important;
 
-    body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) h2 {
-        font-size: clamp(0.94rem, 4vw, 1.10rem) !important;
-        line-height: 1.3 !important;
-    }
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(0, 0, 0, 0.20) 65%,
+        rgba(0, 0, 0, 0.75) 100%
+    ) !important;
+}
 
+/* Slide 2 quotation font size */
+
+body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) h2 {
+    font-size: clamp(0.94rem, 4vw, 1.10rem) !important;
+    line-height: 1.30 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
 
     /* SLIDE 5 — Move affirmation upwards */
 
     body.ssnc-home .ssnc-home-hero .chakra-affirmation {
-        translate: 0 -65px;
+        translate: 0 -85px;
     }
 
     /* Prevent chakra labels from clipping at the edges */
