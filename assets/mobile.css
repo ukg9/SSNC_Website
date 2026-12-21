@@ -14,8 +14,16 @@
   /* Home: Swiper cards become compact photo-first slides, not full-screen desktop slides. */
   body.ssnc-home .ssnc-home-hero { width:100%; max-width:100%; padding:0 !important; margin:0; overflow:hidden; }
   body.ssnc-home .ssnc-home-hero .swiper-container,
-  body.ssnc-home .ssnc-home-hero .swiper-wrapper,
-  body.ssnc-home .ssnc-home-hero .swiper-slide { width:100%; height:clamp(360px,62svh,570px) !important; min-height:0 !important; }
+body.ssnc-home .ssnc-home-hero .swiper-wrapper {
+    width: 100%;
+    min-height: 0 !important;
+}
+
+body.ssnc-home .ssnc-home-hero .swiper-slide {
+    width: 100%;
+    height: clamp(360px, 62svh, 570px) !important;
+    min-height: 0 !important;
+}
   body.ssnc-home .ssnc-home-hero .swiper-container { overflow:hidden; }
   body.ssnc-home .ssnc-home-hero .swiper-slide { position:relative !important; overflow:hidden; }
   body.ssnc-home .ssnc-home-hero .swiper-slide > img {
@@ -97,9 +105,9 @@
   main .grid { grid-template-columns:minmax(0,1fr); }
   main section.py-32,main section.py-24 { padding-top:2.75rem !important; padding-bottom:2.75rem !important; }
   main section.py-20 { padding-top:2rem !important; padding-bottom:2rem !important; }
-  main section.py-16 { padding-top:2rem !important; padding-bottom:2rem !important; }
-  main section.pt-32 { padding-top:2rem !important; }
-  main .text-4xl { font-size:clamp(1.65rem,7vw,2.1rem) !important; line-height:1.2; }
+  body.ssnc-home .ssnc-home-hero .swiper-slide {
+    height: clamp(360px, 60svh, 510px) !important;
+}
   main .text-3xl { font-size:clamp(1.35rem,6vw,1.75rem) !important; line-height:1.3; }
   main .text-2xl { font-size:clamp(1.2rem,5.4vw,1.5rem) !important; line-height:1.35; }
   main .text-justify { text-align:left !important; }
@@ -238,7 +246,7 @@ body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) h2 {
     /* SLIDE 5 — Move affirmation upwards */
 
     body.ssnc-home .ssnc-home-hero .chakra-affirmation {
-        translate: 0 -85px;
+        translate: 0 -50px;
     }
 
     /* Prevent chakra labels from clipping at the edges */
