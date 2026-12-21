@@ -170,10 +170,11 @@ body.ssnc-home .ssnc-home-hero .swiper-slide p {
 /* ========================================== */
 
 /* Fixed slide background */
-.ssnc-home-hero .chakra-slide {
+body.ssnc-home .ssnc-home-hero .swiper-slide.chakra-slide {
     position: relative;
     width: 100%;
-    height: 100svh;
+    height: auto !important;
+    aspect-ratio: 1672 / 941;
     overflow: hidden;
     background: #301543;
 }
@@ -187,7 +188,8 @@ body.ssnc-home .ssnc-home-hero .swiper-slide p {
 .chakra-visual {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+  aspect-ratio: 1672 / 941;
 }
 
 /* Slight neutral dimming of the image only */
@@ -631,6 +633,7 @@ body.ssnc-home .ssnc-home-hero .swiper-slide p {
 <script>
   const swiper = new Swiper('.swiper-container', {
     loop: true,
+    autoHeight: true, 
     autoplay: {
       delay: 6000,
     },
