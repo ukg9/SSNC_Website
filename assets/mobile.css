@@ -370,9 +370,9 @@ body.ssnc-home .ssnc-home-hero .chakra-affirmation {
 /* SHARED MOBILE BUDDHA QUOTATION STRIPES      */
 /* ========================================== */
 
-/* Use the same section-sized crop everywhere, including the continuous
-   homepage. A viewport-fixed 100lvh image crops differently as each stripe
-   crosses the screen; the approved mobile reference is a near-square frame.
+/* Use the approved near-square stripe dimensions and typography everywhere,
+   including the continuous homepage. The section-sized background below is
+   the fallback for reduced motion or browsers without clip-path support.
    Desktop's existing fixed background remains untouched. */
 @media (max-width: 1023px) {
     section.quote-bg.text-center {
@@ -402,6 +402,41 @@ body.ssnc-home .ssnc-home-hero .chakra-affirmation {
     section.quote-bg p {
         text-align: center;
         line-height: 1.5;
+    }
+}
+
+/* MOBILE FIXED BUDDHA REVEAL
+   A full-viewport cover image previously over-zoomed the statue. Instead,
+   keep the approved section-height crop fixed at the same screen position
+   and let each moving stripe clip/reveal it. Soft top/bottom edges blend
+   into the dark backdrop where the image does not fill a tall viewport. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    @supports (clip-path: inset(0)) {
+        section.quote-bg.text-center {
+            isolation: isolate;
+            clip-path: inset(0);
+            background-image: none !important;
+        }
+
+        section.quote-bg.text-center::before {
+            content: "";
+            position: fixed;
+            top: calc(50vh + 55px);
+            top: calc(50lvh + 55px);
+            left: 0;
+            right: 0;
+            width: auto;
+            height: clamp(320px, 103vw, 520px);
+            transform: translateY(-50%);
+            background-image:
+                linear-gradient(to bottom, #101110 0%, rgba(16,17,16,0) 5%, rgba(16,17,16,0) 95%, #101110 100%),
+                url('../images/optimized/buddha-background3-3e03350-735.webp');
+            background-size: 100% 100%, cover;
+            background-position: center, 55% center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
+        }
     }
 }
 
