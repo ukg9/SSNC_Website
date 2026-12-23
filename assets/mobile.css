@@ -243,11 +243,43 @@ body.ssnc-home .ssnc-home-hero .swiper-slide:has(img[alt="slider2"]) h2 {
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
 }
 
-    /* SLIDE 5 — Move affirmation upwards */
+/* SLIDE 5 — Restore original mobile layout */
 
-    body.ssnc-home .ssnc-home-hero .chakra-affirmation {
-        translate: 0 -50px;
-    }
+body.ssnc-home .ssnc-home-hero .swiper-wrapper > .swiper-slide.chakra-slide {
+    height: clamp(360px, 60svh, 510px) !important;
+    aspect-ratio: auto;
+    background: #301543;
+}
+
+/* Preserve original image proportions and placement */
+
+body.ssnc-home .ssnc-home-hero .chakra-visual {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+/* Blend only the lower edge of the artwork */
+
+body.ssnc-home .ssnc-home-hero .chakra-visual image {
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 90%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 90%,
+        transparent 100%
+    );
+}
+
+/* Restore affirmation position */
+
+body.ssnc-home .ssnc-home-hero .chakra-affirmation {
+    translate: 0 -85px;
+}
 
     /* Prevent chakra labels from clipping at the edges */
 
