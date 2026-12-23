@@ -24,11 +24,21 @@
     main.dataset.ssncContinuous = 'true';
 
     const rootURL = new URL('.', document.baseURI);
+    // Netlify Pretty URLs can rewrite index.html to / and About.html
+    // to /about. Normalize only for matching; never change the anchor href.
+    function navPath(href) {
+        return new URL(href, rootURL).pathname
+            .replace(/\/index\.html$/i, '/')
+            .replace(/\.html$/i, '')
+            .replace(/\/+$/, '')
+            .toLowerCase();
+    }
+
     const navItems = [
         { key: 'home', href: 'index.html' }, ...pages
     ].map(page => ({
         ...page,
-        pathname: new URL(page.href, rootURL).pathname
+        pathname: navPath(page.href)
     }));
     const sections = [];
     const cssCache = new Map();
@@ -421,7 +431,7 @@
         if (activeKey === current) return;
         activeKey = current;
         for (const link of header.querySelectorAll('nav a[href]')) {
-            const path = new URL(link.getAttribute('href'), rootURL).pathname;
+            const path = navPath(link.getAttribute('href'));
             const item = navItems.find(entry => entry.pathname === path);
             if (!item) continue;
             if (item.key === current) {
