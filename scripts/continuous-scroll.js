@@ -47,6 +47,45 @@
     let frame = 0;
     let activeKey = '';
     let observer;
+    const footer = document.getElementById('ssnc-contact');
+    const contactTab = header.querySelector('.ssnc-contact-tab');
+    let contactLoading = false;
+    let followFooter = false;
+
+    // A contact click should reveal the real shared footer immediately, even
+    // on a fresh homepage. Fill the pages above it in the background, holding
+    // the footer in place until the visitor begins their own interaction.
+    function preserveFooterPosition(change) {
+        const before = followFooter && footer ? footer.getBoundingClientRect().top : null;
+        change();
+        if (before !== null) {
+            const difference = footer.getBoundingClientRect().top - before;
+            if (Math.abs(difference) > 1) {
+                window.scrollBy({ top: difference, behavior: 'instant' });
+            }
+        }
+    }
+
+    function openContact() {
+        if (!footer) return;
+        if (nextPage < pages.length) {
+            contactLoading = true;
+            followFooter = true;
+            observer?.disconnect();
+            document.body.classList.add('ssnc-contact-revealed');
+        }
+        header.querySelector('.ssnc-mobile-menu')?.removeAttribute('open');
+        footer.focus({ preventScroll: true });
+        footer.scrollIntoView({ behavior: 'instant', block: 'start' });
+        if (contactLoading && !loading) loadNext();
+    }
+
+    function releaseFooter() { followFooter = false; }
+    // Never pull someone back to the footer when they choose to scroll away.
+    addEventListener('wheel', releaseFooter, { passive: true });
+    addEventListener('touchstart', releaseFooter, { passive: true });
+    addEventListener('pointerdown', releaseFooter, { passive: true });
+    addEventListener('keydown', releaseFooter);
 
     // Preserve original page selectors, including body.ssnc-page and main.
     // The shadow body is a div, and original main becomes a region to avoid
@@ -358,7 +397,7 @@
         shadow.append(body);
 
         // Use native document scrolling, never an iframe or nested scrollbar.
-        main.insertBefore(section, marker);
+        preserveFooterPosition(() => main.insertBefore(section, marker));
         sections.push({ key: page.key, el: section });
         resizeObserver?.observe(section);
         if (page.key === 'services') setupServices(shadow);
@@ -379,7 +418,7 @@
         link.href = page.href;
         link.textContent = 'Open ' + page.label + ' directly';
         notice.append(message, link);
-        main.insertBefore(notice, marker);
+        preserveFooterPosition(() => main.insertBefore(notice, marker));
         // All remaining sections remain available even if one fetch fails.
         sections.push({ key: page.key, el: notice });
         resizeObserver?.observe(notice);
@@ -400,11 +439,16 @@
             nextPage++;
             loading = false;
             if (nextPage === pages.length) {
-                marker.remove();
-                document.body.classList.remove('ssnc-continuous-loading');
+                preserveFooterPosition(() => {
+                    marker.remove();
+                    document.body.classList.remove('ssnc-continuous-loading', 'ssnc-contact-revealed');
+                });
+                contactLoading = false;
+                followFooter = false;
             } else {
                 labelMarker(pages[nextPage]);
-                observeMarker();
+                if (contactLoading) loadNext();
+                else observeMarker();
             }
             scheduleSpy();
         }
@@ -460,6 +504,19 @@
         }, { rootMargin: '1200px 0px' });
     }
     labelMarker(pages[0]);
-    observeMarker();
+    contactTab?.addEventListener('click', event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (!footer) return;
+        event.preventDefault();
+        if (location.hash !== '#ssnc-contact') {
+            history.pushState(null, '', '#ssnc-contact');
+        }
+        openContact();
+    });
+    addEventListener('hashchange', () => {
+        if (location.hash === '#ssnc-contact') openContact();
+    });
+    if (location.hash === '#ssnc-contact' && footer) openContact();
+    else observeMarker();
     scheduleSpy();
 })();

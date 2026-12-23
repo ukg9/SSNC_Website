@@ -26,7 +26,7 @@
     text-align: center;
 }
 
-body.ssnc-continuous-loading > .ssnc-footer {
+body.ssnc-continuous-loading:not(.ssnc-contact-revealed) > .ssnc-footer {
     display: none !important;
 }
 
