@@ -413,6 +413,50 @@ body.ssnc-home .ssnc-home-hero .chakra-affirmation {
 
 
 
+/* ========================================== */
+/* MOBILE TYPOGRAPHY CONTROLS                 */
+/* ========================================== */
 
+@media (max-width: 767px) {
+
+    /* General page headings */
+    main h1 {
+        font-size: 28px !important;
+    }
+
+    main h2 {
+        font-size: 23px !important;
+    }
+
+    main h3 {
+        font-size: 18px !important;
+    }
+
+    /* General paragraphs and lists */
+    main p,
+    main li {
+        font-size: 14px !important;
+    }
+
+    /* Buddha quotation sections */
+    body.ssnc-home .quote-bg h2 {
+        font-size: 16px !important;
+    }
+
+    body.ssnc-home .quote-bg p {
+        font-size: 12px !important;
+    }
+
+    /* Footer */
+    .ssnc-footer h2 {
+        font-size: 18px !important;
+    }
+
+    .ssnc-footer p,
+    .ssnc-footer .ssnc-contact {
+        font-size: 13px !important;
+    }
+
+}
 
 
