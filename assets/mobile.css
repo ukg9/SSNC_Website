@@ -9,7 +9,6 @@
   .ssnc-header .ssnc-brand { min-width: 0; }
   .ssnc-header .ssnc-brand-copy { min-width:0; }
   .ssnc-header .ssnc-brand-name { overflow-wrap:normal; }
-  .quote-bg { background-attachment:scroll !important; }
 
   /* Home: Swiper cards become compact photo-first slides, not full-screen desktop slides. */
   body.ssnc-home .ssnc-home-hero { width:100%; max-width:100%; padding:0 !important; margin:0; overflow:hidden; }
@@ -77,8 +76,6 @@ body.ssnc-home .ssnc-home-hero .swiper-slide {
   }
   body.ssnc-home .ssnc-founder h2 { font-size:clamp(1.65rem,4vw,2.25rem) !important; line-height:1.25; margin-bottom:.6rem !important; }
   body.ssnc-home .ssnc-founder p { line-height:1.7; }
-  body.ssnc-home .quote-bg { padding-block:clamp(2.5rem,5vw,4rem) !important; }
-  body.ssnc-home .quote-bg h2 { font-size:clamp(1.4rem,3.3vw,2rem) !important; line-height:1.35; }
 
   /* Education hero shows the complete principle panels without stretching. */
   body.ssnc-education .principles-swiper { width:100%; max-width:100%; overflow:hidden; }
@@ -157,7 +154,6 @@ body.ssnc-home .ssnc-home-hero .swiper-slide {
     margin-top:0 !important;
     margin-bottom:.85rem !important;
   }
-  body.ssnc-home .quote-bg { padding-block:2.6rem !important; }
   body.ssnc-about main > section:first-child { padding-inline:1rem !important; }
   body.ssnc-about main > section:first-child img { width:100%; height:auto; }
   body.ssnc-services main > section:first-child { padding-inline:1rem !important; }
@@ -371,47 +367,43 @@ body.ssnc-home .ssnc-home-hero .chakra-affirmation {
 
 
 /* ========================================== */
-/* MOBILE FIXED BUDDHA BACKGROUND             */
+/* SHARED MOBILE BUDDHA QUOTATION STRIPES      */
 /* ========================================== */
 
-@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
-
-    @supports (clip-path: inset(0)) {
-
-        body.ssnc-home .quote-bg {
-            position: relative;
-            isolation: isolate;
-            clip-path: inset(0);
-
-            background-image: none !important;
-            background-color: #101110;
-        }
-
-        body.ssnc-home .quote-bg::before {
-            content: "";
-            position: fixed;
-
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            height: 100lvh;
-
-            background-image: url('../images/optimized/buddha-background3-3e03350-735.webp');
-
-            background-size: cover;
-            background-position: 78% center;
-            background-repeat: no-repeat;
-
-            z-index: -1;
-            pointer-events: none;
-        }
-
+/* Use the same section-sized crop everywhere, including the continuous
+   homepage. A viewport-fixed 100lvh image crops differently as each stripe
+   crosses the screen; the approved mobile reference is a near-square frame.
+   Desktop's existing fixed background remains untouched. */
+@media (max-width: 1023px) {
+    section.quote-bg.text-center {
+        box-sizing: border-box;
+        position: relative;
+        min-height: clamp(320px, 103vw, 520px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-block: clamp(2rem, 7vw, 3rem) !important;
+        background-color: #101110;
+        background-size: cover !important;
+        background-position: 55% center !important;
+        background-repeat: no-repeat;
+        background-attachment: scroll !important;
     }
 
+    section.quote-bg h2 {
+        font-size: clamp(1.4rem, 3.3vw, 2rem) !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        text-align: center;
+        overflow-wrap: break-word;
+    }
+
+    section.quote-bg p {
+        text-align: center;
+        line-height: 1.5;
+    }
 }
-
-
 
 /* ========================================== */
 /* MOBILE TYPOGRAPHY CONTROLS                 */
@@ -439,11 +431,11 @@ body.ssnc-home .ssnc-home-hero .chakra-affirmation {
     }
 
     /* Buddha quotation sections */
-    body.ssnc-home .quote-bg h2 {
+    section.quote-bg h2 {
         font-size: 16px !important;
     }
 
-    body.ssnc-home .quote-bg p {
+    section.quote-bg p {
         font-size: 12px !important;
     }
 
