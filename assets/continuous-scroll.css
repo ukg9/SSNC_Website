@@ -1,0 +1,37 @@
+/* Homepage only. The six standalone page URLs still work exactly as before. */
+.ssnc-continuous-page {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.ssnc-continuous-pending {
+    padding: 1rem;
+    text-align: center;
+    color: #315640;
+    background: #f5f9ed;
+    font-size: .95rem;
+}
+
+.ssnc-continuous-pending a,
+.ssnc-continuous-error a {
+    color: #165c37;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ssnc-continuous-error {
+    padding: 2rem 1rem;
+    background: #f5f9ed;
+    text-align: center;
+}
+
+body.ssnc-continuous-loading:not(.ssnc-contact-revealed) > .ssnc-footer {
+    display: none !important;
+}
+
+/* ScrollSpy uses location rather than page to distinguish scroll from navigation. */
+.ssnc-header nav a[aria-current="location"] {
+    color: #14532d;
+    font-weight: 800;
+}
