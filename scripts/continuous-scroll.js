@@ -8,9 +8,8 @@
 
     const pages = [
         { key: 'about', label: 'About', href: 'about.html' },
-        { key: 'legacy', label: 'Legacy', href: 'legacy.html' },
         { key: 'services', label: 'Services', href: 'services.html' },
-        { key: 'education', label: 'Education', href: 'Education.html' },
+        { key: 'legacy', label: 'Legacy', href: 'legacy.html' },
         { key: 'consultation', label: 'Consultation', href: 'Consultation.html' }
     ];
 
