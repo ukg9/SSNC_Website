@@ -324,7 +324,7 @@ body.ssnc-home .ssnc-home-hero .swiper-slide.chakra-slide {
 .ssnc-founder-frame {
     position: relative;
     width: 100%;
-    max-width: 580px;
+    max-width: 340px;
     padding: 16px;
     margin: 0 auto;
     box-sizing: border-box;
@@ -398,7 +398,7 @@ body.ssnc-home .ssnc-founder img.ssnc-founder-photo {
 @media (max-width: 767px) {
 
     .ssnc-founder-frame {
-        max-width: 420px;
+        max-width: 280px;
         padding: 12px;
         margin: 8px auto 16px;
     }
@@ -409,7 +409,20 @@ body.ssnc-home .ssnc-founder img.ssnc-founder-photo {
     }
 
 }
+@media (min-width: 768px) {
 
+    body.ssnc-home .ssnc-founder > .grid {
+        grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+        max-width: 1060px;
+        gap: 40px;
+    }
+
+    body.ssnc-home .ssnc-founder {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+}
 </style>
 </head>
 <body class="text-gray-800 ssnc-home">
